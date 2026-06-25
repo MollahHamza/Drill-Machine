@@ -10,5 +10,9 @@ services:
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
+      # Pin the interpreter so Render doesn't default to a newer Python that
+      # may lack prebuilt wheels for the pinned dependencies.
+      - key: PYTHON_VERSION
+        value: "3.12.6"
       - key: SERVICE_NAME
         value: queuestorm
